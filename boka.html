@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Boka rum pa HOTEL SHILANGO - fyll i dina uppgifter och valj rumstyp och betalningssatt.">
+  <title>HOTEL SHILANGO - Boka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">Hoppa till innehall</a>
+
+  <header class="site-header">
+    <div class="header-logo">
+      <img src="logo.webp" alt="HOTEL SHILANGO logotyp - Sov bara har" width="260" height="170">
+    </div>
+    <div class="header-hero">
+      <img src="hero.webp" alt="HOTEL SHILANGO poolomrade med orangea solstolar och palmer" width="1500" height="500">
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Huvudmeny">
+    <span class="nav-title" aria-hidden="true">Boka</span>
+    <button class="hamburger-btn" id="hamburger-btn" aria-controls="nav-list" aria-expanded="false"
+      aria-label="Oppna och stang meny">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul id="nav-list">
+      <li><a href="index.html">Valkommen</a></li>
+      <li><a href="boka.html" class="active" aria-current="page">Boka</a></li>
+      <li><a href="hitta.html">Hitta</a></li>
+      <li><a href="matsedel.html">Matsedel</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <div class="content-grid">
+
+      <div class="card">
+        <h1>Boka rum</h1>
+        <div class="form-group">
+          <label for="firstname">Fornamn</label>
+          <input type="text" id="firstname" name="firstname" placeholder="Ditt fornamn" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="surname">Efternamn</label>
+          <input type="text" id="surname" name="surname" placeholder="Ditt efternamn" autocomplete="family-name">
+        </div>
+        <div class="form-group">
+          <label for="roomtype">Rumstyp</label>
+          <select id="roomtype" name="roomtype">
+            <option value="">Valj rumstyp</option>
+            <option value="enkelrum">Enkelrum</option>
+            <option value="dubbelrum">Dubbelrum</option>
+            <option value="svit">Svit</option>
+            <option value="familjerum">Familjerum</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="paymethod">Betalningssatt</label>
+          <select id="paymethod" name="paymethod">
+            <option value="">Valj betalningssatt</option>
+            <option value="kort">Betalkort</option>
+            <option value="faktura">Faktura</option>
+            <option value="swish">Swish</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card textarea-card">
+        <label class="textarea-label" for="other">Ovrigt</label>
+        <textarea id="other" name="other"
+          placeholder="Har kan du skriva eventuella onskemal eller fragor till oss..."></textarea>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>HOTEL SHILANGO | Storgatan 1 | 123 45 Storstad | 012 - 12 34 56</p>
+  </footer>
+
+  <script src="menu.js"></script>
+</body>
+
+</html>

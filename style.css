@@ -1,0 +1,428 @@
+/* ======================
+   HOTEL SHILANGO - style.css
+   ====================== */
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  Modern font stacks from modernfontstacks.com
+  "Transitional" serif for body text
+  "Humanist" sans-serif for UI/headings
+*/
+:root {
+  --font-body: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  --font-ui: Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif;
+
+  /* Colors - WCAG AA contrast verified */
+  --color-bg: #ffffff;
+  --color-header-bg: #aad4dc;
+  --color-nav-bg: #042A6C;
+  --color-nav-text: #ffffff;
+  --color-card-bg: #DDE5F5;
+  --color-card-text: #0d1f2d;
+  --color-footer-bg: #042A6C;
+  --color-footer-text: #ffffff;
+  --color-input-bg: #ffffff;
+  --color-input-text: #0d1f2d;
+  --color-heading: #0d1f2d;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-card-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Skip link for accessibility/Lighthouse --- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--color-nav-bg);
+  color: var(--color-nav-text);
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  z-index: 9999;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+/* --- Header --- */
+.site-header {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 130px;
+
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -12px;
+
+}
+
+.header-logo img {
+  max-height: 130px;
+  width: 100%;
+  height: auto;
+  object-position: center 80%;
+}
+
+.header-hero {
+  overflow: hidden;
+}
+
+.header-hero img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
+
+/* --- Nav --- */
+.main-nav {
+  background-color: var(--color-nav-bg);
+  border-radius: 32px;
+  margin: 20px 20px 0;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex: 1;
+}
+
+.main-nav ul li a {
+  display: block;
+  color: var(--color-nav-text);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  padding: 16px 24px;
+  border-radius: 24px;
+  transition: background-color 0.2s;
+}
+
+.main-nav ul li a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  text-decoration: underline;
+}
+
+.main-nav ul li a.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 700;
+}
+
+/* Hamburger hidden on desktop */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.hamburger-btn:focus-visible {
+  border-color: #ffffff;
+  outline: none;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.nav-title {
+  display: none;
+}
+
+/* --- Main --- */
+main {
+  flex: 1;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- Cards --- */
+.card {
+  background-color: var(--color-card-bg);
+  border-radius: 20px;
+  padding: 60px;
+  color: var(--color-card-text);
+}
+
+.card h1 {
+  font-family: var(--font-ui);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-heading);
+  margin-bottom: 6px;
+}
+
+.card p,
+.card address {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-align: left;
+  max-width: 65ch;
+}
+
+address {
+  font-style: normal;
+}
+
+/* --- Form --- */
+.form-group {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-family: var(--font-ui);
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--color-card-text);
+}
+
+.form-group input,
+.form-group select {
+  padding: 10px 14px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-nav-bg);
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.textarea-card .textarea-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--color-heading);
+}
+
+.textarea-card textarea {
+  width: 100%;
+  height: 220px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  resize: vertical;
+  background: var(--color-input-bg);
+  color: var(--color-input-text);
+}
+
+.textarea-card textarea:focus {
+  outline: none;
+  border-color: var(--color-nav-bg);
+}
+
+/* --- Map --- */
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.map-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* --- Matsedel --- */
+.meal-section {
+  margin-bottom: 18px;
+}
+
+.meal-section p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.drinks-box {
+  margin-top: 20px;
+  border-top: 1px solid rgba(13, 31, 45, 0.25);
+  padding-top: 14px;
+}
+
+.drinks-box p {
+  font-size: 0.9rem;
+  text-align: left;
+  line-height: 1.55;
+}
+
+/* --- Footer --- */
+.site-footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  text-align: center;
+  padding: 24px 24px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  border-radius: 28px;
+  margin: 4px 20px 14px;
+}
+
+/* ========================
+   Mobile Responsive Adjustments
+   ======================== */
+@media (max-width: 768px) {
+  .site-header {
+    grid-template-columns: 150px 1fr;
+    height: 86px;
+  }
+
+  .header-logo img {
+    height: 86px;
+  }
+
+  .header-hero img {
+    height: 86px;
+  }
+
+  .main-nav {
+    margin: 10px 12px;
+    padding: 10px 16px;
+    border-radius: 22px;
+    position: relative;
+    flex-wrap: wrap;
+  }
+
+  .nav-title {
+    display: block;
+    color: var(--color-nav-text);
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .main-nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 8px 0 4px;
+  }
+
+  .main-nav ul.open {
+    display: flex;
+  }
+
+  .main-nav ul li a {
+    padding: 11px 8px;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .form-group {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .site-footer {
+    margin: 4px 12px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+  }
+}
